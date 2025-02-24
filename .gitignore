@@ -1,0 +1,9 @@
+dist/*
+/node_modules/*
+#.npmrc
+# Log files
+npm-debug.log*
+# Editor settings
+.vscode
+.idea
+#build/*
