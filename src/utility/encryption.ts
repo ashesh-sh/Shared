@@ -1,14 +1,14 @@
 import { sign, SignOptions, verify } from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
 import { HASH_SALT, TOKEN_EXPIRY_TIME } from '../constants/authConstants';
 import { UserPayload } from '../types';
+import { compareSync, hashSync } from 'bcrypt';
 
 /**
  *
  * @param password plain password
  * @return hashed password
  */
-export const hash = (password: string) => bcrypt.hashSync(password, HASH_SALT);
+export const hash = (password: string) => hashSync(password, HASH_SALT);
 
 /**
  *
@@ -16,7 +16,7 @@ export const hash = (password: string) => bcrypt.hashSync(password, HASH_SALT);
  * @param hashedPassword hashed password
  * @return true/false
  */
-export const compare = (password: string, hashedPassword: string) => bcrypt.compareSync(password, hashedPassword);
+export const compare = (password: string, hashedPassword: string) => compareSync(password, hashedPassword);
 
 /**
  *
