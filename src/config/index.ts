@@ -1,10 +1,8 @@
 import { object, z } from 'zod';
 
 export const baseEnvSchema = object({
-  NODE_ENV: z.enum(['development', 'production', 'test']),
-  PORT: z.string().regex(/^\d+$/, 'PORT must be a number'),
   DATABASE_URL: z.string().url('Invalid database URL'),
-  JWT_SECRET: z.string().min(10, 'JWT_SECRET must be at least 10 characters long'),
+  JWT_KEY: z.string().min(10, 'JWT_SECRET must be at least 10 characters long'),
 });
 
 export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
@@ -16,21 +14,22 @@ export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
   return parsedEnv.data;
 }
 
-const DEFAULT_CONFIG = {
-  appPort: process.env.APP_PORT,
-  dbClient: process.env.DB_CLIENT,
-  port: process.env.DB_PORT,
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  dbCA: process.env.DB_CA,
-  webz: {
-    baseUrl: process.env.WEBZ_BASEURL,
-    token: process.env.WEBZ_TOKEN,
-    enablePostJob: process.env.ENABLE_POST_JOB || 'false',
+export const config = {
+  dbUrl: process.env.DATABASE_URL,
+  jwtKey: process.env.JWT_KEY,
+  smtp: {
+    email: process.env.SMTP_MAIL,
+    password: process.env.SMTP_PASSWORD,
+  },
+  google: {
+    clientId: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+  },
+  aws: {
+    region: process.env.AWS_REGION,
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_ACCESS_SECRET,
+    chatsBucket: process.env.AWS_CHAT_BUCKET,
+    assetsBucket: process.env.AWS_ASSETS_BUCKET,
   },
 };
-
-// validateEnv();
-export default DEFAULT_CONFIG;
