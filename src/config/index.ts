@@ -26,26 +26,26 @@ export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
   return parsedEnv.data;
 }
 
-// Validate and get the environment variables
-const env = validateEnv(envSchema);
+export const getConfig = () => {
+  const env = validateEnv(envSchema);
 
-// Create the config object using the validated env variables
-export const config = {
-  dbUrl: env.DATABASE_URL,
-  jwtKey: env.JWT_KEY,
-  smtp: {
-    email: env.SMTP_MAIL,
-    password: env.SMTP_PASSWORD,
-  },
-  google: {
-    clientId: env.GOOGLE_CLIENT_ID,
-    clientSecret: env.GOOGLE_CLIENT_SECRET,
-  },
-  aws: {
-    region: env.AWS_REGION,
-    accessKeyId: env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: env.AWS_ACCESS_SECRET,
-    chatsBucket: env.AWS_CHAT_BUCKET,
-    assetsBucket: env.AWS_ASSETS_BUCKET,
-  },
+  return {
+    dbUrl: env.DATABASE_URL,
+    jwtKey: env.JWT_KEY,
+    smtp: {
+      email: env.SMTP_MAIL,
+      password: env.SMTP_PASSWORD,
+    },
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID,
+      clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
+    aws: {
+      region: env.AWS_REGION,
+      accessKeyId: env.AWS_ACCESS_KEY_ID,
+      secretAccessKey: env.AWS_ACCESS_SECRET,
+      chatsBucket: env.AWS_CHAT_BUCKET,
+      assetsBucket: env.AWS_ASSETS_BUCKET,
+    },
+  };
 };
