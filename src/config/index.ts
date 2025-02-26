@@ -1,4 +1,4 @@
-import { z, object } from 'zod';
+import { object, z } from 'zod';
 
 export const baseEnvSchema = object({
   NODE_ENV: z.enum(['development', 'production', 'test']),
@@ -33,6 +33,4 @@ const DEFAULT_CONFIG = {
 };
 
 // validateEnv();
-const config = DEFAULT_CONFIG;
-
-export default config;
+export default DEFAULT_CONFIG;
