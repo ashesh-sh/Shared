@@ -3,6 +3,7 @@ import { object, z } from 'zod';
 export const baseEnvSchema = object({
   DATABASE_URL: z.string().url('Invalid database URL'),
   JWT_KEY: z.string().min(10, 'JWT_SECRET must be at least 10 characters long'),
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 });
 
 export const envSchema = baseEnvSchema.extend({
@@ -30,6 +31,7 @@ export const getConfig = () => {
   const env = validateEnv(envSchema);
 
   return {
+    nodeEnv: env.NODE_ENV,
     dbUrl: env.DATABASE_URL,
     jwtKey: env.JWT_KEY,
     smtp: {
