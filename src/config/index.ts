@@ -5,6 +5,18 @@ export const baseEnvSchema = object({
   JWT_KEY: z.string().min(10, 'JWT_SECRET must be at least 10 characters long'),
 });
 
+export const envSchema = baseEnvSchema.extend({
+  SMTP_MAIL: z.string().email('Invalid SMTP email').optional(),
+  SMTP_PASSWORD: z.string().optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  AWS_REGION: z.string().optional(),
+  AWS_ACCESS_KEY_ID: z.string().optional(),
+  AWS_ACCESS_SECRET: z.string().optional(),
+  AWS_CHAT_BUCKET: z.string().optional(),
+  AWS_ASSETS_BUCKET: z.string().optional(),
+});
+
 export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
   const parsedEnv = schema.safeParse(process.env);
   if (!parsedEnv.success) {
@@ -14,22 +26,26 @@ export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
   return parsedEnv.data;
 }
 
+// Validate and get the environment variables
+const env = validateEnv(envSchema);
+
+// Create the config object using the validated env variables
 export const config = {
-  dbUrl: process.env.DATABASE_URL,
-  jwtKey: process.env.JWT_KEY,
+  dbUrl: env.DATABASE_URL,
+  jwtKey: env.JWT_KEY,
   smtp: {
-    email: process.env.SMTP_MAIL,
-    password: process.env.SMTP_PASSWORD,
+    email: env.SMTP_MAIL,
+    password: env.SMTP_PASSWORD,
   },
   google: {
-    clientId: process.env.GOOGLE_CLIENT_ID,
-    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    clientId: env.GOOGLE_CLIENT_ID,
+    clientSecret: env.GOOGLE_CLIENT_SECRET,
   },
   aws: {
-    region: process.env.AWS_REGION,
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_ACCESS_SECRET,
-    chatsBucket: process.env.AWS_CHAT_BUCKET,
-    assetsBucket: process.env.AWS_ASSETS_BUCKET,
+    region: env.AWS_REGION,
+    accessKeyId: env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: env.AWS_ACCESS_SECRET,
+    chatsBucket: env.AWS_CHAT_BUCKET,
+    assetsBucket: env.AWS_ASSETS_BUCKET,
   },
 };
