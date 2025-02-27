@@ -1,4 +1,5 @@
 import { object, z } from 'zod';
+import { GameVendors } from '../constants/systemConstants';
 
 export const baseEnvSchema = object({
   DATABASE_URL: z.string().url('Invalid database URL'),
@@ -16,7 +17,7 @@ export const envSchema = baseEnvSchema.extend({
   AWS_ACCESS_SECRET: z.string().optional(),
   AWS_CHAT_BUCKET: z.string().optional(),
   AWS_ASSETS_BUCKET: z.string().optional(),
-  GAME_VENDOR: z.string().optional(),
+  GAME_VENDOR: z.enum(Object.values(GameVendors) as [string, ...string[]]).optional(),
 });
 
 export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
