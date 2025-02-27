@@ -16,6 +16,7 @@ export const envSchema = baseEnvSchema.extend({
   AWS_ACCESS_SECRET: z.string().optional(),
   AWS_CHAT_BUCKET: z.string().optional(),
   AWS_ASSETS_BUCKET: z.string().optional(),
+  GAME_VENDOR: z.string().optional(),
 });
 
 export function validateEnv<T extends z.ZodTypeAny>(schema: T) {
@@ -34,6 +35,7 @@ export const getConfig = () => {
     nodeEnv: env.NODE_ENV,
     dbUrl: env.DATABASE_URL,
     jwtKey: env.JWT_KEY,
+    gameVendor: env.GAME_VENDOR,
     smtp: {
       email: env.SMTP_MAIL,
       password: env.SMTP_PASSWORD,
