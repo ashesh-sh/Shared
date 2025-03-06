@@ -37,7 +37,7 @@ export enum AccountType {
   STORE = 'STORE',
   CASHIER = 'CASHIER',
   PLAYER = 'PLAYER',
-  AGENT = 'AGENT'
+  AGENT = 'AGENT',
 }
 
 export interface IAdminTransaction {
@@ -57,4 +57,15 @@ export enum TransactionType {
   redeem = 'redeem',
   load = 'load',
   withdraw = 'withdraw',
+}
+
+export interface ITrustedPartner {
+  name: string;
+  role: AccountType;
+  socialLinks?: { [key: string]: string }[];
+  contactNumber?: string;
+  address?: string;
+  imageLink?: string;
+  isActive?: boolean;
+  isDeleted?: boolean;
 }

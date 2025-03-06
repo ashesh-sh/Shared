@@ -1,4 +1,4 @@
-import { IAdmin, AccountType, IAdminTransaction, TransactionType } from './admin.type';
+import { IAdmin, AccountType, IAdminTransaction, TransactionType, ITrustedPartner } from './admin.type';
 import { IAnnouncement } from './announcement.type';
 import { IPlatformVersion, gameVendors } from './platformVersion.type';
 import {
@@ -36,7 +36,13 @@ import {
 import { ISetting } from './setting.type';
 import { UserPayload } from './user.type';
 import { IOtp } from './otp.type';
-import { IWallet, IPlayerWalletTransaction, IAdminWalletTransaction, WalletUserType, WalletTransactionStatus } from './wallet.type';
+import {
+  IWallet,
+  IPlayerWalletTransaction,
+  IAdminWalletTransaction,
+  WalletUserType,
+  WalletTransactionStatus,
+} from './wallet.type';
 import { PaginationType, DateRangeType, FiltersType, Sort, FilterType } from './queryBuilder.type';
 
 // Export it
@@ -87,4 +93,5 @@ export {
   PlayerRegSource,
   TransactionStatus,
   ICryptoTransaction,
+  ITrustedPartner,
 };

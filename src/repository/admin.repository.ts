@@ -1,11 +1,21 @@
 import { Types, ClientSession } from 'mongoose';
-import { Admin, AdminDoc, AdminTransaction, Announcement, Player, PlayerDoc, PlayerTransaction } from '../models';
+import {
+  Admin,
+  AdminDoc,
+  AdminTransaction,
+  Announcement,
+  Player,
+  PlayerDoc,
+  PlayerTransaction,
+  TrustedPartner,
+} from '../models';
 import {
   FiltersType,
   IAdmin,
   IAdminTransaction,
   IAnnouncement,
   IPlayerTransaction,
+  ITrustedPartner,
   Sort,
   TransactionType,
 } from '../types';
@@ -456,6 +466,55 @@ export const getChildByAdminId = async (filter: object) => {
         },
       },
     ]);
+  } catch (err) {
+    throw err;
+  }
+};
+
+export const createTrustedPartner = async (data: ITrustedPartner) => {
+  try {
+    const partner = TrustedPartner.build(data);
+    return await partner.save();
+  } catch (err) {
+    throw err;
+  }
+};
+
+export const listTrustedPartner = async (filter?: object, sort?: Sort[], pagination?: PaginationType) => {
+  try {
+    filter = filter || { isDeleted: false, isActive: true };
+    sort = sort || [{ createdAt: -1 }];
+    const baseQuery = TrustedPartner.aggregate([
+      { $match: filter },
+      {
+        $sort: Object.assign({}, ...sort),
+      },
+    ]);
+    return await queryAggregator(TrustedPartner, baseQuery, pagination);
+  } catch (err) {
+    throw err;
+  }
+};
+
+export const updateTrustedPartner = async (id: Types.ObjectId, data: Partial<ITrustedPartner>) => {
+  try {
+    return await TrustedPartner.findByIdAndUpdate(id, data, { new: true });
+  } catch (err) {
+    throw err;
+  }
+};
+
+export const findTrustedPartnerById = async (id: Types.ObjectId) => {
+  try {
+    return await TrustedPartner.findById(id);
+  } catch (err) {
+    throw err;
+  }
+};
+
+export const destroyTrustedPartner = async (id: Types.ObjectId) => {
+  try {
+    return await TrustedPartner.findByIdAndUpdate(id, { isDeleted: true, isActive: false }, { new: true });
   } catch (err) {
     throw err;
   }

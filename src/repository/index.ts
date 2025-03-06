@@ -47,6 +47,11 @@ import {
   findChildByAdminId,
   getChildByAdminId,
   updateCryptoBalance,
+  createTrustedPartner,
+  listTrustedPartner,
+  updateTrustedPartner,
+  findTrustedPartnerById,
+  destroyTrustedPartner,
 } from './admin.repository';
 
 import {
@@ -236,4 +241,9 @@ export {
   getAdminWalletTransaction,
   adminWalletTransactionReport,
   playerWalletTransactionReport,
+  createTrustedPartner,
+  listTrustedPartner,
+  updateTrustedPartner,
+  findTrustedPartnerById,
+  destroyTrustedPartner,
 };

@@ -20,8 +20,9 @@ import { GameTransaction, GameTransactionDoc } from './GameTransaction.model';
 import { PlayerLoginLog, PlayerLoginLogDoc } from './PlayerLoginLog.model';
 import { CryptoTransaction, CryptoTransactionDoc } from './CryptoTransaction.model';
 import { Wallet, WalletDoc } from './Wallet.model';
-import { PlayerWalletTransaction, PlayerWalletTransactionDoc,  } from './PlayerWalletTransaction';
-import { AdminWalletTransaction, AdminWalletTransactionDoc,  } from './AdminWalletTransaction';
+import { PlayerWalletTransaction, PlayerWalletTransactionDoc } from './PlayerWalletTransaction';
+import { AdminWalletTransaction, AdminWalletTransactionDoc } from './AdminWalletTransaction';
+import { TrustedPartner, TrustedPartnerDoc } from './TrustedPartners.model';
 
 export {
   ActiveGamePlay,
@@ -72,4 +73,6 @@ export {
   PlayerWalletTransactionDoc,
   AdminWalletTransaction,
   AdminWalletTransactionDoc,
+  TrustedPartner,
+  TrustedPartnerDoc,
 };
