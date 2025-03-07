@@ -2,18 +2,26 @@ import { ClientSession, Types } from 'mongoose';
 import {
   Admin,
   AdminDoc,
-  Player,
+  CryptoTransaction,
   CryptoTransactionDoc,
+  Player,
   PlayerDoc,
   PlayerLoginLog,
   PlayerTransaction,
   PlayerXp,
 } from '../models';
-import { IPlayer, IPlayerLoginLog, IPlayerTransaction, IPlayerXp, TransactionType, PlayerXpStatus } from '../types';
-import { PaginationType, Sort } from '../types';
+import {
+  ICryptoTransaction,
+  IPlayer,
+  IPlayerLoginLog,
+  IPlayerTransaction,
+  IPlayerXp,
+  PaginationType,
+  PlayerXpStatus,
+  Sort,
+  TransactionType,
+} from '../types';
 import { queryAggregator } from '../utility/queryAggregator';
-import { ICryptoTransaction } from '../types';
-import { CryptoTransaction } from '../models';
 
 export const findPlayerById = (id: Types.ObjectId) => {
   try {
@@ -450,4 +458,24 @@ export const listPlayerXpLeader = async (filter?: object, sort?: Sort[]) => {
   } catch (err) {
     throw err;
   }
+};
+
+export const getPlayerXpById = async (
+  playerId: Types.ObjectId,
+): Promise<{ _id: Types.ObjectId; totalXp: Types.Decimal128 }> => {
+  const result = await PlayerXp.aggregate([
+    {
+      $match: {
+        playerId,
+        status: 'active',
+      },
+    },
+    {
+      $group: {
+        _id: '$playerId',
+        totalXp: { $sum: '$transactionXp' },
+      },
+    },
+  ]);
+  return result.length > 0 ? result[0] : { _id: playerId, totalXp: 0 };
 };
