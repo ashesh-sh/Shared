@@ -32,6 +32,9 @@ import {
   PlayerRegSource,
   TransactionStatus,
   ICryptoTransaction,
+  IPlayerXp,
+  PlayerXpSources,
+  PlayerXpStatus,
 } from './player.type';
 import { ISetting } from './setting.type';
 import { UserPayload } from './user.type';
@@ -94,4 +97,7 @@ export {
   TransactionStatus,
   ICryptoTransaction,
   ITrustedPartner,
+  IPlayerXp,
+  PlayerXpSources,
+  PlayerXpStatus,
 };

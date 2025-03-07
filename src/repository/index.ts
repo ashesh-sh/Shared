@@ -77,6 +77,10 @@ import {
   createCryptoTransaction,
   updateCryptoTransaction,
   findCryptoTransactionById,
+  createPlayerXp,
+  updatePlayerXp,
+  redeemPlayerXp,
+  listPlayerXpLeader,
 } from './player.repository';
 
 import { createSetting, getSettingById, updateHolding, getSetting } from './setting.repository';
@@ -246,4 +250,8 @@ export {
   updateTrustedPartner,
   findTrustedPartnerById,
   destroyTrustedPartner,
+  createPlayerXp,
+  updatePlayerXp,
+  redeemPlayerXp,
+  listPlayerXpLeader,
 };

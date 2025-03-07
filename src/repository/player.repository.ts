@@ -1,6 +1,15 @@
 import { ClientSession, Types } from 'mongoose';
-import { Admin, AdminDoc, Player, CryptoTransactionDoc, PlayerDoc, PlayerLoginLog, PlayerTransaction } from '../models';
-import { IPlayer, IPlayerLoginLog, IPlayerTransaction, TransactionType } from '../types';
+import {
+  Admin,
+  AdminDoc,
+  Player,
+  CryptoTransactionDoc,
+  PlayerDoc,
+  PlayerLoginLog,
+  PlayerTransaction,
+  PlayerXp,
+} from '../models';
+import { IPlayer, IPlayerLoginLog, IPlayerTransaction, IPlayerXp, TransactionType, PlayerXpStatus } from '../types';
 import { PaginationType, Sort } from '../types';
 import { queryAggregator } from '../utility/queryAggregator';
 import { ICryptoTransaction } from '../types';
@@ -370,5 +379,75 @@ export const updateCryptoTransaction = async (
     return await CryptoTransaction.findByIdAndUpdate(id, data, { new: true, session });
   } catch (error) {
     throw error;
+  }
+};
+
+export const createPlayerXp = async (data: IPlayerXp, session?: ClientSession) => {
+  try {
+    const playerXp = PlayerXp.build(data);
+    return await playerXp.save({ session });
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const updatePlayerXp = async (playerId: Types.ObjectId, data: Partial<IPlayerXp>, session?: ClientSession) => {
+  try {
+    return await PlayerXp.updateMany({ playerId }, data);
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const redeemPlayerXp = async (playerId: Types.ObjectId, session?: ClientSession) => {
+  try {
+    return await PlayerXp.updateMany({ playerId }, { isUsed: true, status: PlayerXpStatus.used });
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const listPlayerXpLeader = async (filter?: object, sort?: Sort[]) => {
+  try {
+    filter = filter || {};
+    sort = [{ totalXp: -1 }];
+    return await PlayerXp.aggregate([
+      {
+        $match: filter,
+      },
+      {
+        $lookup: {
+          from: 'players',
+          localField: 'playerId',
+          foreignField: '_id',
+          as: 'player',
+        },
+      },
+      {
+        $unwind: {
+          path: '$player',
+          preserveNullAndEmptyArrays: false,
+        },
+      },
+      {
+        $group: {
+          _id: '$playerId',
+          totalXp: { $sum: '$transactionXp' },
+          playerName: { $first: '$player.name' },
+        },
+      },
+      {
+        $project: {
+          _id: 1,
+          playerName: 1,
+          totalXp: 1,
+        },
+      },
+      {
+        $sort: Object.assign({}, ...sort),
+      },
+    ]);
+  } catch (err) {
+    throw err;
   }
 };

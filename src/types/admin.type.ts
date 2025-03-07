@@ -61,7 +61,6 @@ export enum TransactionType {
 
 export interface ITrustedPartner {
   name: string;
-  role: AccountType;
   socialLinks?: { [key: string]: string }[];
   contactNumber?: string;
   address?: string;

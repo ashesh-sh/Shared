@@ -23,6 +23,7 @@ import { Wallet, WalletDoc } from './Wallet.model';
 import { PlayerWalletTransaction, PlayerWalletTransactionDoc } from './PlayerWalletTransaction';
 import { AdminWalletTransaction, AdminWalletTransactionDoc } from './AdminWalletTransaction';
 import { TrustedPartner, TrustedPartnerDoc } from './TrustedPartners.model';
+import { PlayerXp, PlayerXpDoc } from './PlayerXp.model';
 
 export {
   ActiveGamePlay,
@@ -75,4 +76,6 @@ export {
   AdminWalletTransactionDoc,
   TrustedPartner,
   TrustedPartnerDoc,
+  PlayerXp,
+  PlayerXpDoc,
 };

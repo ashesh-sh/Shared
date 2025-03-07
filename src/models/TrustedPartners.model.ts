@@ -4,7 +4,6 @@ import { AccountType, ITrustedPartner } from '../types';
 export interface TrustedPartnerDoc extends Document {
   _id: Types.ObjectId;
   name: string;
-  role: AccountType;
   socialLinks: { [key: string]: string }[];
   contactNumber: string;
   address: string;
@@ -24,7 +23,6 @@ interface TrustedPartnerModel extends Model<TrustedPartnerDoc> {
 const TrustedPartnerSchema = new Schema<TrustedPartnerDoc, TrustedPartnerModel>(
   {
     name: { type: String, required: true },
-    role: { type: String, required: true, enum: AccountType },
     socialLinks: {
       type: [
         {
