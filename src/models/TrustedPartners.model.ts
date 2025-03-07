@@ -4,7 +4,7 @@ import { AccountType, ITrustedPartner } from '../types';
 export interface TrustedPartnerDoc extends Document {
   _id: Types.ObjectId;
   name: string;
-  socialLinks: { [key: string]: string }[];
+  socialLinks: { platform: string; url: string }[];
   contactNumber: string;
   address: string;
   imageLink?: string;
@@ -26,8 +26,8 @@ const TrustedPartnerSchema = new Schema<TrustedPartnerDoc, TrustedPartnerModel>(
     socialLinks: {
       type: [
         {
-          type: Map,
-          of: String,
+          platform: { type: String, required: true },
+          url: { type: String, required: true },
         },
       ],
       required: false,

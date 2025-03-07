@@ -479,3 +479,24 @@ export const getPlayerXpById = async (
   ]);
   return result.length > 0 ? result[0] : { _id: playerId, totalXp: 0 };
 };
+
+export const getPlayerXp = async (filter?: object, sort?: Sort[]) => {
+  filter = filter || {};
+  sort = [{ createdAt: -1 }];
+
+  return PlayerXp.aggregate([
+    {
+      $match: filter,
+    },
+    {
+      $project: {
+        _id: 1,
+        playerName: 1,
+        totalXp: 1,
+      },
+    },
+    {
+      $sort: Object.assign({}, ...sort),
+    },
+  ]);
+};
