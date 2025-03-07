@@ -17,6 +17,7 @@ import {
   IPlayerTransaction,
   IPlayerXp,
   PaginationType,
+  PlayerXpSources,
   PlayerXpStatus,
   Sort,
   TransactionType,
@@ -491,8 +492,14 @@ export const getPlayerXp = async (filter?: object, sort?: Sort[]) => {
     {
       $project: {
         _id: 1,
-        playerName: 1,
-        totalXp: 1,
+        playerId: 1,
+        xpBefore: 1,
+        transactionXp: 1,
+        xpAfter: 1,
+        source: 1,
+        isUsed: 1,
+        status: 1,
+        createdAt: 1,
       },
     },
     {
