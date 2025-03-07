@@ -82,6 +82,7 @@ import {
   redeemPlayerXp,
   listPlayerXpLeader,
   getPlayerXpById,
+  getPlayerXp,
 } from './player.repository';
 
 import { createSetting, getSettingById, updateHolding, getSetting } from './setting.repository';
@@ -256,4 +257,5 @@ export {
   redeemPlayerXp,
   listPlayerXpLeader,
   getPlayerXpById,
+  getPlayerXp,
 };
