@@ -119,6 +119,7 @@ export interface IPlayerXp {
 
 export enum PlayerXpSources {
   Hourly = 'Hourly',
+  Weekly = 'Weekly',  
   Wager = 'Wager',
   Social = 'Social',
 }
