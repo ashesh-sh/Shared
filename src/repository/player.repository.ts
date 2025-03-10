@@ -442,7 +442,7 @@ export const listPlayerXpLeader = async (filter?: object, sort?: Sort[], paginat
       {
         $group: {
           _id: '$playerId',
-          totalXp: { $sum: '$transactionXp' },
+          totalXp: { $sum: { $toDouble: '$transactionXp' } },
           playerName: { $first: '$player.username' },
         },
       },
@@ -502,7 +502,7 @@ export const getPlayerXp = async (filter?: object, sort?: Sort[], pagination?: P
         _id: 1,
         playerId: 1,
         xpBefore: 1,
-        transactionXp: 1,
+        totalXp: { $toDouble: '$transactionXp' },
         xpAfter: 1,
         source: 1,
         isUsed: 1,
