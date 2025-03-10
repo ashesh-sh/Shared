@@ -481,9 +481,10 @@ export const getPlayerXpById = async (
   return result.length > 0 ? result[0] : { _id: playerId, totalXp: 0 };
 };
 
-export const getPlayerXp = async (filter?: object, sort?: Sort[]) => {
+export const getPlayerXp = async (filter?: object, sort?: Sort[], pagination?: PaginationType) => {
   filter = filter || {};
   sort = [{ createdAt: -1 }];
+  pagination = pagination || { limit: 20, offset: 0 };
 
   return PlayerXp.aggregate([
     {
@@ -501,6 +502,12 @@ export const getPlayerXp = async (filter?: object, sort?: Sort[]) => {
         status: 1,
         createdAt: 1,
       },
+    },
+    {
+      $limit: pagination.limit,
+    },
+    {
+      $skip: pagination.offset,
     },
     {
       $sort: Object.assign({}, ...sort),
