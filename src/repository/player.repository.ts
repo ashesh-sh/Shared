@@ -502,7 +502,7 @@ export const getPlayerXp = async (filter?: object, sort?: Sort[], pagination?: P
         _id: 1,
         playerId: 1,
         xpBefore: 1,
-        totalXp: { $toDouble: '$transactionXp' },
+        transactionXp: { $toDouble: '$transactionXp' },
         xpAfter: 1,
         source: 1,
         isUsed: 1,
