@@ -416,10 +416,11 @@ export const redeemPlayerXp = async (playerId: Types.ObjectId, session?: ClientS
   }
 };
 
-export const listPlayerXpLeader = async (filter?: object, sort?: Sort[]) => {
+export const listPlayerXpLeader = async (filter?: object, sort?: Sort[], pagination?: PaginationType) => {
   try {
     filter = filter || {};
     sort = [{ totalXp: -1 }];
+    pagination = pagination || { limit: 20, offset: 0 };
     return await PlayerXp.aggregate([
       {
         $match: filter,
@@ -451,6 +452,12 @@ export const listPlayerXpLeader = async (filter?: object, sort?: Sort[]) => {
           playerName: 1,
           totalXp: 1,
         },
+      },
+      {
+        $limit: pagination.limit,
+      },
+      {
+        $skip: pagination.offset,
       },
       {
         $sort: Object.assign({}, ...sort),
