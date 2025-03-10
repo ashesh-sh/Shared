@@ -443,7 +443,7 @@ export const listPlayerXpLeader = async (filter?: object, sort?: Sort[], paginat
         $group: {
           _id: '$playerId',
           totalXp: { $sum: '$transactionXp' },
-          playerName: { $first: '$player.name' },
+          playerName: { $first: '$player.username' },
         },
       },
       {
@@ -515,6 +515,30 @@ export const getPlayerXp = async (filter?: object, sort?: Sort[], pagination?: P
     },
     {
       $skip: pagination.offset,
+    },
+    {
+      $sort: Object.assign({}, ...sort),
+    },
+  ]);
+};
+
+export const getPlayerXpByType = async (filter?: object, sort?: Sort[]) => {
+  filter = filter || {};
+  sort = [{ totalXp: -1 }];
+
+  return PlayerXp.aggregate([
+    {
+      $match: filter,
+    },
+    {
+      $group: {
+        _id: {
+          playerId: '$playerId',
+          source: '$source',
+        },
+        totalXp: { $sum: '$transactionXp' },
+        source: { $first: '$source' },
+      },
     },
     {
       $sort: Object.assign({}, ...sort),

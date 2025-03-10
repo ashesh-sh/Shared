@@ -119,9 +119,10 @@ export interface IPlayerXp {
 
 export enum PlayerXpSources {
   Hourly = 'Hourly',
-  Weekly = 'Weekly',  
+  Weekly = 'Weekly',
   Wager = 'Wager',
   Social = 'Social',
+  Redeemed = 'Redeemed',
 }
 
 export enum PlayerXpStatus {
