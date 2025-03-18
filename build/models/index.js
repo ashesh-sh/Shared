@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AdminWalletTransaction = exports.PlayerWalletTransaction = exports.Wallet = exports.CryptoTransaction = exports.PlayerLoginLog = exports.GameTransaction = exports.JackpotMachineRecord = exports.StoreGame = exports.ChatMessage = exports.SpinWheelRecord = exports.SpinTime = exports.SlotFreeBonus = exports.Setting = exports.ServerLog = exports.PlayerTransaction = exports.Player = exports.PlatformVersion = exports.GameAsset = exports.Game = exports.Favourite = exports.Announcement = exports.AdminTransaction = exports.Admin = exports.ActiveGamePlay = void 0;
+exports.PlayerXp = exports.TrustedPartner = exports.AdminWalletTransaction = exports.PlayerWalletTransaction = exports.Wallet = exports.CryptoTransaction = exports.PlayerLoginLog = exports.GameTransaction = exports.JackpotMachineRecord = exports.StoreGame = exports.ChatMessage = exports.SpinWheelRecord = exports.SpinTime = exports.SlotFreeBonus = exports.Setting = exports.ServerLog = exports.PlayerTransaction = exports.Player = exports.PlatformVersion = exports.GameAsset = exports.Game = exports.Favourite = exports.Announcement = exports.AdminTransaction = exports.Admin = exports.ActiveGamePlay = void 0;
 var ActiveGamePlay_model_1 = require("./ActiveGamePlay.model");
 Object.defineProperty(exports, "ActiveGamePlay", { enumerable: true, get: function () { return ActiveGamePlay_model_1.ActiveGamePlay; } });
 var Admin_model_1 = require("./Admin.model");
@@ -49,3 +49,7 @@ var PlayerWalletTransaction_1 = require("./PlayerWalletTransaction");
 Object.defineProperty(exports, "PlayerWalletTransaction", { enumerable: true, get: function () { return PlayerWalletTransaction_1.PlayerWalletTransaction; } });
 var AdminWalletTransaction_1 = require("./AdminWalletTransaction");
 Object.defineProperty(exports, "AdminWalletTransaction", { enumerable: true, get: function () { return AdminWalletTransaction_1.AdminWalletTransaction; } });
+var TrustedPartners_model_1 = require("./TrustedPartners.model");
+Object.defineProperty(exports, "TrustedPartner", { enumerable: true, get: function () { return TrustedPartners_model_1.TrustedPartner; } });
+var PlayerXp_model_1 = require("./PlayerXp.model");
+Object.defineProperty(exports, "PlayerXp", { enumerable: true, get: function () { return PlayerXp_model_1.PlayerXp; } });

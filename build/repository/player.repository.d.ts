@@ -1,8 +1,6 @@
 import { ClientSession, Types } from 'mongoose';
 import { AdminDoc, CryptoTransactionDoc, PlayerDoc } from '../models';
-import { IPlayer, IPlayerLoginLog, IPlayerTransaction } from '../types';
-import { PaginationType, Sort } from '../types';
-import { ICryptoTransaction } from '../types';
+import { ICryptoTransaction, IPlayer, IPlayerLoginLog, IPlayerTransaction, IPlayerXp, PaginationType, Sort } from '../types';
 export declare const findPlayerById: (id: Types.ObjectId) => import("mongoose").Query<(import("mongoose").Document<unknown, {}, PlayerDoc> & PlayerDoc & Required<{
     _id: Types.ObjectId;
 }> & {
@@ -69,3 +67,12 @@ export declare const updatePlayerCryptoBalance: (id: Types.ObjectId, cryptoBalan
 export declare const createCryptoTransaction: (data: ICryptoTransaction, session?: ClientSession) => Promise<CryptoTransactionDoc>;
 export declare const findCryptoTransactionById: (id: Types.ObjectId) => Promise<CryptoTransactionDoc>;
 export declare const updateCryptoTransaction: (id: Types.ObjectId, data: ICryptoTransaction, session: ClientSession) => Promise<CryptoTransactionDoc | null>;
+export declare const createPlayerXp: (data: IPlayerXp, session?: ClientSession) => Promise<import("../models").PlayerXpDoc>;
+export declare const updatePlayerXp: (playerId: Types.ObjectId, data: Partial<IPlayerXp>, session?: ClientSession) => Promise<import("mongoose").UpdateWriteOpResult>;
+export declare const redeemPlayerXp: (playerId: Types.ObjectId, session?: ClientSession) => Promise<import("mongoose").UpdateWriteOpResult>;
+export declare const listPlayerXpLeader: (filter?: object, sort?: Sort[], pagination?: PaginationType) => Promise<any[]>;
+export declare const getPlayerXpById: (playerId: Types.ObjectId) => Promise<{
+    _id: Types.ObjectId;
+    totalXp: Types.Decimal128;
+}>;
+export declare const getPlayerXp: (filter?: object, sort?: Sort[], pagination?: PaginationType) => Promise<any[]>;

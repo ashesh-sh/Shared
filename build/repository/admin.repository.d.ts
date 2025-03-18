@@ -1,6 +1,6 @@
 import { Types, ClientSession } from 'mongoose';
 import { AdminDoc } from '../models';
-import { IAdmin, IAdminTransaction, IAnnouncement, Sort } from '../types';
+import { IAdmin, IAdminTransaction, IAnnouncement, ITrustedPartner, Sort } from '../types';
 import { PaginationType } from '../types';
 export declare const createAdmin: (data: IAdmin, session: ClientSession) => Promise<AdminDoc>;
 export declare const listAdmins: (filter?: object, pagination?: PaginationType, sort?: Sort[]) => Promise<{
@@ -46,3 +46,23 @@ export declare const updateAnnouncement: (id: Types.ObjectId, data: IAnnouncemen
 }) | null>;
 export declare const findChildByAdminId: (id: Types.ObjectId, searchText?: string, pagination?: PaginationType) => Promise<any[]>;
 export declare const getChildByAdminId: (filter: object) => Promise<any[]>;
+export declare const createTrustedPartner: (data: ITrustedPartner) => Promise<import("../models").TrustedPartnerDoc>;
+export declare const listTrustedPartner: (filter?: object, sort?: Sort[], pagination?: PaginationType) => Promise<{
+    rows: any;
+    count: any;
+}>;
+export declare const updateTrustedPartner: (id: Types.ObjectId, data: Partial<ITrustedPartner>) => Promise<(import("mongoose").Document<unknown, {}, import("../models").TrustedPartnerDoc> & import("../models").TrustedPartnerDoc & Required<{
+    _id: Types.ObjectId;
+}> & {
+    __v: number;
+}) | null>;
+export declare const findTrustedPartnerById: (id: Types.ObjectId) => Promise<(import("mongoose").Document<unknown, {}, import("../models").TrustedPartnerDoc> & import("../models").TrustedPartnerDoc & Required<{
+    _id: Types.ObjectId;
+}> & {
+    __v: number;
+}) | null>;
+export declare const destroyTrustedPartner: (id: Types.ObjectId) => Promise<(import("mongoose").Document<unknown, {}, import("../models").TrustedPartnerDoc> & import("../models").TrustedPartnerDoc & Required<{
+    _id: Types.ObjectId;
+}> & {
+    __v: number;
+}) | null>;

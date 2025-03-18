@@ -54,3 +54,15 @@ export declare enum TransactionType {
     load = "load",
     withdraw = "withdraw"
 }
+export interface ITrustedPartner {
+    name: string;
+    socialLinks?: {
+        platform: string;
+        url: string;
+    }[];
+    contactNumber?: string;
+    address?: string;
+    imageLink?: string;
+    isActive?: boolean;
+    isDeleted?: boolean;
+}

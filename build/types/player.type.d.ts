@@ -97,3 +97,24 @@ export interface ICryptoTransaction {
     transactionType: TransactionType;
     remark?: string;
 }
+export interface IPlayerXp {
+    playerId: Types.ObjectId;
+    xpBefore: Types.Decimal128;
+    transactionXp: Types.Decimal128;
+    xpAfter: Types.Decimal128;
+    source: PlayerXpSources;
+    isUsed: Boolean;
+    status: PlayerXpStatus;
+    remark?: string;
+}
+export declare enum PlayerXpSources {
+    Hourly = "Hourly",
+    Weekly = "Weekly",
+    Wager = "Wager",
+    Social = "Social"
+}
+export declare enum PlayerXpStatus {
+    active = "active",
+    used = "used",
+    expired = "expired"
+}

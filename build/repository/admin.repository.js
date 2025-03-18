@@ -56,7 +56,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getChildByAdminId = exports.findChildByAdminId = exports.updateAnnouncement = exports.destroyAnnouncement = exports.findAnnouncementById = exports.listAnnouncements = exports.createAnnouncement = exports.toggleAdminStatus = exports.findAdminChild = exports.updateAdminLastLogin = exports.updateAdminPassword = exports.updateCryptoBalance = exports.updateAdminBalance = exports.createAdminTransaction = exports.findAdminById = exports.findAdminByUsername = exports.listAdmins = exports.createAdmin = void 0;
+exports.destroyTrustedPartner = exports.findTrustedPartnerById = exports.updateTrustedPartner = exports.listTrustedPartner = exports.createTrustedPartner = exports.getChildByAdminId = exports.findChildByAdminId = exports.updateAnnouncement = exports.destroyAnnouncement = exports.findAnnouncementById = exports.listAnnouncements = exports.createAnnouncement = exports.toggleAdminStatus = exports.findAdminChild = exports.updateAdminLastLogin = exports.updateAdminPassword = exports.updateCryptoBalance = exports.updateAdminBalance = exports.createAdminTransaction = exports.findAdminById = exports.findAdminByUsername = exports.listAdmins = exports.createAdmin = void 0;
 var models_1 = require("../models");
 var types_1 = require("../types");
 var queryAggregator_1 = require("../utility/queryAggregator");
@@ -632,3 +632,92 @@ var getChildByAdminId = function (filter) { return __awaiter(void 0, void 0, voi
     });
 }); };
 exports.getChildByAdminId = getChildByAdminId;
+var createTrustedPartner = function (data) { return __awaiter(void 0, void 0, void 0, function () {
+    var partner, err_12;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                partner = models_1.TrustedPartner.build(data);
+                return [4 /*yield*/, partner.save()];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                err_12 = _a.sent();
+                throw err_12;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.createTrustedPartner = createTrustedPartner;
+var listTrustedPartner = function (filter, sort, pagination) { return __awaiter(void 0, void 0, void 0, function () {
+    var baseQuery, err_13;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                filter = filter || { isDeleted: false, isActive: true };
+                sort = sort || [{ createdAt: -1 }];
+                baseQuery = models_1.TrustedPartner.aggregate([
+                    { $match: filter },
+                    {
+                        $sort: Object.assign.apply(Object, __spreadArray([{}], sort, false)),
+                    },
+                ]);
+                return [4 /*yield*/, (0, queryAggregator_1.queryAggregator)(models_1.TrustedPartner, baseQuery, pagination)];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                err_13 = _a.sent();
+                throw err_13;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.listTrustedPartner = listTrustedPartner;
+var updateTrustedPartner = function (id, data) { return __awaiter(void 0, void 0, void 0, function () {
+    var err_14;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4 /*yield*/, models_1.TrustedPartner.findByIdAndUpdate(id, data, { new: true })];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                err_14 = _a.sent();
+                throw err_14;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.updateTrustedPartner = updateTrustedPartner;
+var findTrustedPartnerById = function (id) { return __awaiter(void 0, void 0, void 0, function () {
+    var err_15;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4 /*yield*/, models_1.TrustedPartner.findById(id)];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                err_15 = _a.sent();
+                throw err_15;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.findTrustedPartnerById = findTrustedPartnerById;
+var destroyTrustedPartner = function (id) { return __awaiter(void 0, void 0, void 0, function () {
+    var err_16;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4 /*yield*/, models_1.TrustedPartner.findByIdAndUpdate(id, { isDeleted: true, isActive: false }, { new: true })];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                err_16 = _a.sent();
+                throw err_16;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.destroyTrustedPartner = destroyTrustedPartner;

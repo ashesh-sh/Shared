@@ -45,11 +45,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateCryptoTransaction = exports.findCryptoTransactionById = exports.createCryptoTransaction = exports.updatePlayerCryptoBalance = exports.getPlayerLoginSince = exports.destroyPlayerLoginLog = exports.getPlayerLoginLog = exports.createPlayerLoginLog = exports.findPlayerByDeviceId = exports.togglePlayerStatus = exports.updatePlayerLastLogin = exports.listPlayers = exports.updatePlayerPassword = exports.getAveragePlayerTransaction = exports.createPlayerTransaction = exports.findPlayerByPhoneNumber = exports.findPlayerByEmail = exports.findPlayerByUsername = exports.findPlayerWithSettingsManager = exports.createPlayer = exports.updatePlayer = exports.updatePlayerBalance = exports.findPlayerById = void 0;
+exports.getPlayerXp = exports.getPlayerXpById = exports.listPlayerXpLeader = exports.redeemPlayerXp = exports.updatePlayerXp = exports.createPlayerXp = exports.updateCryptoTransaction = exports.findCryptoTransactionById = exports.createCryptoTransaction = exports.updatePlayerCryptoBalance = exports.getPlayerLoginSince = exports.destroyPlayerLoginLog = exports.getPlayerLoginLog = exports.createPlayerLoginLog = exports.findPlayerByDeviceId = exports.togglePlayerStatus = exports.updatePlayerLastLogin = exports.listPlayers = exports.updatePlayerPassword = exports.getAveragePlayerTransaction = exports.createPlayerTransaction = exports.findPlayerByPhoneNumber = exports.findPlayerByEmail = exports.findPlayerByUsername = exports.findPlayerWithSettingsManager = exports.createPlayer = exports.updatePlayer = exports.updatePlayerBalance = exports.findPlayerById = void 0;
 var models_1 = require("../models");
 var types_1 = require("../types");
 var queryAggregator_1 = require("../utility/queryAggregator");
-var models_2 = require("../models");
 var findPlayerById = function (id) {
     try {
         return models_1.Player.findById(id);
@@ -506,7 +505,7 @@ var createCryptoTransaction = function (data, session) { return __awaiter(void 0
         switch (_a.label) {
             case 0:
                 _a.trys.push([0, 2, , 3]);
-                trx = models_2.CryptoTransaction.build(data);
+                trx = models_1.CryptoTransaction.build(data);
                 return [4 /*yield*/, trx.save({ session: session })];
             case 1: return [2 /*return*/, _a.sent()];
             case 2:
@@ -523,7 +522,7 @@ var findCryptoTransactionById = function (id) { return __awaiter(void 0, void 0,
         switch (_a.label) {
             case 0:
                 _a.trys.push([0, 2, , 3]);
-                return [4 /*yield*/, models_2.CryptoTransaction.findById(id)];
+                return [4 /*yield*/, models_1.CryptoTransaction.findById(id)];
             case 1: return [2 /*return*/, (_a.sent())];
             case 2:
                 error_14 = _a.sent();
@@ -539,7 +538,7 @@ var updateCryptoTransaction = function (id, data, session) { return __awaiter(vo
         switch (_a.label) {
             case 0:
                 _a.trys.push([0, 2, , 3]);
-                return [4 /*yield*/, models_2.CryptoTransaction.findByIdAndUpdate(id, data, { new: true, session: session })];
+                return [4 /*yield*/, models_1.CryptoTransaction.findByIdAndUpdate(id, data, { new: true, session: session })];
             case 1: return [2 /*return*/, _a.sent()];
             case 2:
                 error_15 = _a.sent();
@@ -549,3 +548,172 @@ var updateCryptoTransaction = function (id, data, session) { return __awaiter(vo
     });
 }); };
 exports.updateCryptoTransaction = updateCryptoTransaction;
+var createPlayerXp = function (data, session) { return __awaiter(void 0, void 0, void 0, function () {
+    var playerXp, error_16;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                playerXp = models_1.PlayerXp.build(data);
+                return [4 /*yield*/, playerXp.save({ session: session })];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                error_16 = _a.sent();
+                throw error_16;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.createPlayerXp = createPlayerXp;
+var updatePlayerXp = function (playerId, data, session) { return __awaiter(void 0, void 0, void 0, function () {
+    var error_17;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4 /*yield*/, models_1.PlayerXp.updateMany({ playerId: playerId }, data)];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                error_17 = _a.sent();
+                throw error_17;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.updatePlayerXp = updatePlayerXp;
+var redeemPlayerXp = function (playerId, session) { return __awaiter(void 0, void 0, void 0, function () {
+    var error_18;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4 /*yield*/, models_1.PlayerXp.updateMany({ playerId: playerId }, { isUsed: true, status: types_1.PlayerXpStatus.used })];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                error_18 = _a.sent();
+                throw error_18;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.redeemPlayerXp = redeemPlayerXp;
+var listPlayerXpLeader = function (filter, sort, pagination) { return __awaiter(void 0, void 0, void 0, function () {
+    var err_3;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                filter = filter || {};
+                sort = [{ totalXp: -1 }];
+                pagination = pagination || { limit: 20, offset: 0 };
+                return [4 /*yield*/, models_1.PlayerXp.aggregate([
+                        {
+                            $match: filter,
+                        },
+                        {
+                            $lookup: {
+                                from: 'players',
+                                localField: 'playerId',
+                                foreignField: '_id',
+                                as: 'player',
+                            },
+                        },
+                        {
+                            $unwind: {
+                                path: '$player',
+                                preserveNullAndEmptyArrays: false,
+                            },
+                        },
+                        {
+                            $group: {
+                                _id: '$playerId',
+                                totalXp: { $sum: '$transactionXp' },
+                                playerName: { $first: '$player.name' },
+                            },
+                        },
+                        {
+                            $project: {
+                                _id: 1,
+                                playerName: 1,
+                                totalXp: 1,
+                            },
+                        },
+                        {
+                            $limit: pagination.limit,
+                        },
+                        {
+                            $skip: pagination.offset,
+                        },
+                        {
+                            $sort: Object.assign.apply(Object, __spreadArray([{}], sort, false)),
+                        },
+                    ])];
+            case 1: return [2 /*return*/, _a.sent()];
+            case 2:
+                err_3 = _a.sent();
+                throw err_3;
+            case 3: return [2 /*return*/];
+        }
+    });
+}); };
+exports.listPlayerXpLeader = listPlayerXpLeader;
+var getPlayerXpById = function (playerId) { return __awaiter(void 0, void 0, void 0, function () {
+    var result;
+    return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0: return [4 /*yield*/, models_1.PlayerXp.aggregate([
+                    {
+                        $match: {
+                            playerId: playerId,
+                            status: 'active',
+                        },
+                    },
+                    {
+                        $group: {
+                            _id: '$playerId',
+                            totalXp: { $sum: '$transactionXp' },
+                        },
+                    },
+                ])];
+            case 1:
+                result = _a.sent();
+                return [2 /*return*/, result.length > 0 ? result[0] : { _id: playerId, totalXp: 0 }];
+        }
+    });
+}); };
+exports.getPlayerXpById = getPlayerXpById;
+var getPlayerXp = function (filter, sort, pagination) { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        filter = filter || {};
+        sort = [{ createdAt: -1 }];
+        pagination = pagination || { limit: 20, offset: 0 };
+        return [2 /*return*/, models_1.PlayerXp.aggregate([
+                {
+                    $match: filter,
+                },
+                {
+                    $project: {
+                        _id: 1,
+                        playerId: 1,
+                        xpBefore: 1,
+                        transactionXp: 1,
+                        xpAfter: 1,
+                        source: 1,
+                        isUsed: 1,
+                        status: 1,
+                        createdAt: 1,
+                    },
+                },
+                {
+                    $limit: pagination.limit,
+                },
+                {
+                    $skip: pagination.offset,
+                },
+                {
+                    $sort: Object.assign.apply(Object, __spreadArray([{}], sort, false)),
+                },
+            ])];
+    });
+}); };
+exports.getPlayerXp = getPlayerXp;

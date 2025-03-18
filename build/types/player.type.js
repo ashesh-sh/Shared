@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TransactionStatus = exports.PlayerRegSource = void 0;
+exports.PlayerXpStatus = exports.PlayerXpSources = exports.TransactionStatus = exports.PlayerRegSource = void 0;
 var PlayerRegSource;
 (function (PlayerRegSource) {
     PlayerRegSource["direct"] = "direct";
@@ -13,3 +13,16 @@ var TransactionStatus;
     TransactionStatus["COMPLETED"] = "completed";
     TransactionStatus["FAILED"] = "failed";
 })(TransactionStatus || (exports.TransactionStatus = TransactionStatus = {}));
+var PlayerXpSources;
+(function (PlayerXpSources) {
+    PlayerXpSources["Hourly"] = "Hourly";
+    PlayerXpSources["Weekly"] = "Weekly";
+    PlayerXpSources["Wager"] = "Wager";
+    PlayerXpSources["Social"] = "Social";
+})(PlayerXpSources || (exports.PlayerXpSources = PlayerXpSources = {}));
+var PlayerXpStatus;
+(function (PlayerXpStatus) {
+    PlayerXpStatus["active"] = "active";
+    PlayerXpStatus["used"] = "used";
+    PlayerXpStatus["expired"] = "expired";
+})(PlayerXpStatus || (exports.PlayerXpStatus = PlayerXpStatus = {}));

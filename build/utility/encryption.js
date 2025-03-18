@@ -1,18 +1,15 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.decode = exports.jwtSign = exports.compare = exports.hash = void 0;
 var jsonwebtoken_1 = require("jsonwebtoken");
-var bcryptjs_1 = __importDefault(require("bcryptjs"));
 var authConstants_1 = require("../constants/authConstants");
+var bcrypt_1 = require("bcrypt");
 /**
  *
  * @param password plain password
  * @return hashed password
  */
-var hash = function (password) { return bcryptjs_1.default.hashSync(password, authConstants_1.HASH_SALT); };
+var hash = function (password) { return (0, bcrypt_1.hashSync)(password, authConstants_1.HASH_SALT); };
 exports.hash = hash;
 /**
  *
@@ -20,7 +17,7 @@ exports.hash = hash;
  * @param hashedPassword hashed password
  * @return true/false
  */
-var compare = function (password, hashedPassword) { return bcryptjs_1.default.compareSync(password, hashedPassword); };
+var compare = function (password, hashedPassword) { return (0, bcrypt_1.compareSync)(password, hashedPassword); };
 exports.compare = compare;
 /**
  *

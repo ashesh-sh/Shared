@@ -440,6 +440,11 @@ export const listPlayerXpLeader = async (filter?: object, sort?: Sort[], paginat
         },
       },
       {
+        $match: {
+          'player.isGuest': { $nin: [true] },
+        },
+      },
+      {
         $group: {
           _id: '$playerId',
           totalXp: { $sum: { $toDouble: '$transactionXp' } },
