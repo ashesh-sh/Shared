@@ -476,23 +476,28 @@ export const listPlayerXpLeader = async (filter?: object, sort?: Sort[], paginat
 export const getPlayerXpById = async (
   playerId: Types.ObjectId,
   filter?: object,
+  session?: ClientSession,
 ): Promise<{ _id: Types.ObjectId; totalXp: Types.Decimal128 }> => {
   filter = filter || {};
-  const result = await PlayerXp.aggregate([
-    {
-      $match: {
-        playerId,
-        status: 'active',
-        ...filter,
+  const result = await PlayerXp.aggregate(
+    [
+      {
+        $match: {
+          playerId,
+          status: 'active',
+          ...filter,
+        },
       },
-    },
-    {
-      $group: {
-        _id: '$playerId',
-        totalXp: { $sum: '$transactionXp' },
+      {
+        $group: {
+          _id: '$playerId',
+          totalXp: { $sum: '$transactionXp' },
+        },
       },
-    },
-  ]);
+    ],
+    { session },
+  );
+
   return result.length > 0 ? result[0] : { _id: playerId, totalXp: 0 };
 };
 
