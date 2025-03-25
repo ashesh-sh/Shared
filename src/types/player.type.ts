@@ -89,6 +89,7 @@ export enum TransactionStatus {
   PENDING = 'pending',
   COMPLETED = 'completed',
   FAILED = 'failed',
+  COLLECTED = 'collected',
 }
 
 export interface ICryptoTransaction {
