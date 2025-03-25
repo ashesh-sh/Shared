@@ -104,13 +104,14 @@ import {
   playerWalletTransactionReport,
 } from './reports.repository';
 
-import { createWallet, getUserWallet } from './wallet.repository';
+import { createWallet, getUserWallet, updateWalletBalance } from './wallet.repository';
 import {
   createPlayerWalletTransaction,
   getPlayerPendingTransactions,
-  fetchPlayerTransactions,
   updatePlayerTransaction,
   getEachPlayerPendingCryptoTransaction,
+  listPlayerWalletTxn,
+  getPlayerWalletTxnById,
 } from './playerWalletTransaction.repository';
 
 import {
@@ -236,7 +237,6 @@ export {
   createPlayerWalletTransaction,
   getUserWallet,
   getPlayerPendingTransactions,
-  fetchPlayerTransactions,
   updatePlayerTransaction,
   getEachPlayerPendingCryptoTransaction,
   createAdminWalletTransaction,
@@ -260,4 +260,7 @@ export {
   getPlayerXpById,
   getPlayerXp,
   getPlayerXpByType,
+  updateWalletBalance,
+  getPlayerWalletTxnById,
+  listPlayerWalletTxn,
 };
