@@ -35,6 +35,7 @@ import {
   IPlayerXp,
   PlayerXpSources,
   PlayerXpStatus,
+  CryptoTarget,
 } from './player.type';
 import { ISetting } from './setting.type';
 import { UserPayload } from './user.type';
@@ -100,4 +101,5 @@ export {
   IPlayerXp,
   PlayerXpSources,
   PlayerXpStatus,
+  CryptoTarget,
 };

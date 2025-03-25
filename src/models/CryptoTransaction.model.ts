@@ -1,5 +1,5 @@
 import { Document, Model, model, Schema, Types } from 'mongoose';
-import { TransactionStatus, TransactionType, ICryptoTransaction } from '../types';
+import { CryptoTarget, TransactionStatus, TransactionType, ICryptoTransaction } from '../types';
 
 export interface CryptoTransactionDoc extends Document {
   _id: Types.ObjectId;
@@ -14,6 +14,7 @@ export interface CryptoTransactionDoc extends Document {
   transactionStatus: TransactionStatus;
   token: string;
   transactionType: TransactionType;
+  target: CryptoTarget;
   remark?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -39,6 +40,11 @@ const cryptoTransactionSchema = new Schema<CryptoTransactionDoc, CryptoTransacti
     transactionStatus: {
       type: String,
       enum: TransactionStatus,
+      required: true,
+    },
+    target: {
+      type: String,
+      enum: CryptoTarget,
       required: true,
     },
     balanceBefore: {

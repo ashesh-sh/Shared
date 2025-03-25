@@ -103,6 +103,7 @@ export interface ICryptoTransaction {
   transactionStatus: TransactionStatus;
   token: string;
   transactionType: TransactionType;
+  target: CryptoTarget;
   remark?: string;
 }
 
@@ -129,4 +130,9 @@ export enum PlayerXpStatus {
   active = 'active',
   used = 'used',
   expired = 'expired',
+}
+
+export enum CryptoTarget {
+  player = 'player',
+  admin = 'admin',
 }
