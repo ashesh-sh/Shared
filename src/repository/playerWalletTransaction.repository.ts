@@ -36,12 +36,7 @@ export const getPlayerWalletTxnById = async (_id: Types.ObjectId) => {
   return PlayerWalletTransaction.findById(_id);
 };
 
-export const listPlayerWalletTxn = async (
-  searchText?: string,
-  filter?: object,
-  pagination?: PaginationType,
-  sort?: Sort[],
-) => {
+export const listPlayerWalletTxn = async (filter?: object, pagination?: PaginationType, sort?: Sort[]) => {
   filter = filter || {};
   sort = sort || [{ createdAt: -1 }];
   const baseQuery = PlayerWalletTransaction.aggregate([
