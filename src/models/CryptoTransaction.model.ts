@@ -13,6 +13,7 @@ export interface CryptoTransactionDoc extends Document {
   payableToken?: string;
   transactionStatus: TransactionStatus;
   token: string;
+  qrUrl: string;
   transactionType: TransactionType;
   target: CryptoTarget;
   remark?: string;
@@ -68,6 +69,9 @@ const cryptoTransactionSchema = new Schema<CryptoTransactionDoc, CryptoTransacti
     payableToken: {
       type: String,
       required: false,
+    },
+    qrUrl: {
+      type: String,
     },
     remark: {
       type: String,

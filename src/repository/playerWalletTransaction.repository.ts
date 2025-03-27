@@ -1,4 +1,4 @@
-import { ClientSession, ObjectId, Types } from 'mongoose';
+import { ClientSession, Types } from 'mongoose';
 import { IPlayerWalletTransaction, PaginationType, Sort, WalletTransactionStatus } from '../types';
 import { PlayerWalletTransaction } from '../models';
 import { queryAggregator } from '../utility/queryAggregator';
@@ -83,6 +83,7 @@ export const listPlayerWalletTxn = async (filter?: object, pagination?: Paginati
         remark: 1,
         createdAt: 1,
         status: 1,
+        qrUrl: 1,
         player: {
           _id: '$player._id',
           username: '$player.username',

@@ -103,6 +103,7 @@ export interface ICryptoTransaction {
   payableToken?: string;
   transactionStatus: TransactionStatus;
   token: string;
+  qrUrl: string;
   transactionType: TransactionType;
   target: CryptoTarget;
   remark?: string;
