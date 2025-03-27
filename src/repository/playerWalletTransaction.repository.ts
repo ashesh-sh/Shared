@@ -83,7 +83,6 @@ export const listPlayerWalletTxn = async (filter?: object, pagination?: Paginati
         remark: 1,
         createdAt: 1,
         status: 1,
-        qrUrl: 1,
         player: {
           _id: '$player._id',
           username: '$player.username',

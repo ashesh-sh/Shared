@@ -665,6 +665,7 @@ export const cryptoTransactionReport = async (filter?: object, sort?: Sort[], pa
           transactionStatus: 1,
           totalOutComeAmount: { $toDouble: '$totalOutComeAmount' },
           payableAmount: { $toDouble: '$payableAmount' },
+          qrUrl: 1,
           remark: 1,
           createdAt: 1,
           player: {
