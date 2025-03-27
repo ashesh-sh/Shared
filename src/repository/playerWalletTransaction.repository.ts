@@ -1,5 +1,5 @@
 import { ClientSession, Types } from 'mongoose';
-import { IPlayerWalletTransaction, PaginationType, Sort, WalletTransactionStatus } from '../types';
+import { IPlayerWalletTransaction, PaginationType, Sort, TransactionStatus } from '../types';
 import { PlayerWalletTransaction } from '../models';
 import { queryAggregator } from '../utility/queryAggregator';
 
@@ -13,14 +13,14 @@ export const createPlayerWalletTransaction = async (data: IPlayerWalletTransacti
 };
 
 export const getPlayerPendingTransactions = async (transactionType: string) => {
-  return PlayerWalletTransaction.find({ status: WalletTransactionStatus.PENDING, transactionType });
+  return PlayerWalletTransaction.find({ status: TransactionStatus.PENDING, transactionType });
 };
 
 export const getEachPlayerPendingCryptoTransaction = async (userId: Types.ObjectId, transactionType: string) => {
   return PlayerWalletTransaction.findOne({
     playerId: userId,
     transactionType,
-    status: WalletTransactionStatus.PENDING,
+    status: TransactionStatus.PENDING,
   });
 };
 

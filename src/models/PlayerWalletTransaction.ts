@@ -1,12 +1,12 @@
 import { Document, Model, model, Schema, Types } from 'mongoose';
-import { IPlayerWalletTransaction, WalletTransactionStatus } from '../types';
+import { IPlayerWalletTransaction, TransactionStatus, TransactionType } from '../types';
 
 export interface PlayerWalletTransactionDoc extends Document {
   _id: Types.ObjectId;
-  transactionType: 'Deposit' | 'Withdrawal'; // Type of transaction
+  transactionType: TransactionType; // Type of transaction
   initialAmount: number; // Amount involved in the transaction
   totalOutComeAmount?: number;
-  status: WalletTransactionStatus;
+  status: TransactionStatus;
   from: string;
   to: string;
   createdAt: Date;
@@ -41,7 +41,7 @@ const PlayerWalletTransactionSchema = new Schema<PlayerWalletTransactionDoc, Pla
     transactionType: {
       type: String,
       required: true,
-      enum: ['Deposit', 'Withdrawal'],
+      enum: TransactionType,
     },
     initialAmount: {
       type: Number,
@@ -55,8 +55,8 @@ const PlayerWalletTransactionSchema = new Schema<PlayerWalletTransactionDoc, Pla
     status: {
       type: String,
       required: true,
-      enum: WalletTransactionStatus,
-      default: WalletTransactionStatus.PENDING,
+      enum: TransactionStatus,
+      default: TransactionStatus.PENDING,
     },
     transactionHash: {
       type: String,

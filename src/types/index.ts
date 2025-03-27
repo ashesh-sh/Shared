@@ -40,13 +40,7 @@ import {
 import { ISetting } from './setting.type';
 import { UserPayload } from './user.type';
 import { IOtp } from './otp.type';
-import {
-  IWallet,
-  IPlayerWalletTransaction,
-  IAdminWalletTransaction,
-  WalletUserType,
-  WalletTransactionStatus,
-} from './wallet.type';
+import { IWallet, IPlayerWalletTransaction, IAdminWalletTransaction, WalletUserType } from './wallet.type';
 import { PaginationType, DateRangeType, FiltersType, Sort, FilterType } from './queryBuilder.type';
 
 // Export it
@@ -63,7 +57,6 @@ export {
   IWallet,
   IPlayerWalletTransaction,
   IAdminWalletTransaction,
-  WalletTransactionStatus,
   WalletUserType,
   GamePlatform,
   IActiveGamePlay,

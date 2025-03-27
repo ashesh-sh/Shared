@@ -1,4 +1,5 @@
 import { Types } from 'mongoose';
+import { TransactionStatus } from './player.type';
 
 export interface IWallet {
   userId: Types.ObjectId;
@@ -9,6 +10,7 @@ export interface IWallet {
   userType: WalletUserType;
   balance?: number;
 }
+
 export interface IAdminWalletTransaction {
   _id?: string;
   transactionType: string;
@@ -18,8 +20,9 @@ export interface IAdminWalletTransaction {
   receiverId: string | Types.ObjectId;
   senderId: string | Types.ObjectId;
   totalOutComeAmount?: number;
-  status?: WalletTransactionStatus;
+  status?: TransactionStatus;
 }
+
 export interface IPlayerWalletTransaction {
   _id?: string;
   transactionType: string;
@@ -29,13 +32,7 @@ export interface IPlayerWalletTransaction {
   playerId: string | Types.ObjectId;
   adminId: string | Types.ObjectId;
   totalOutComeAmount?: number;
-  status?: WalletTransactionStatus;
-}
-
-export enum WalletTransactionStatus {
-  PENDING = 'PENDING',
-  COMPLETED = 'COMPLETED',
-  FAILED = 'FAILED',
+  status?: TransactionStatus;
 }
 
 export enum WalletUserType {

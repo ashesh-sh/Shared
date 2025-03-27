@@ -1,5 +1,5 @@
 import { ClientSession, Types } from 'mongoose';
-import {  IAdminWalletTransaction, WalletTransactionStatus } from '../types';
+import { IAdminWalletTransaction, TransactionStatus } from '../types';
 import { AdminWalletTransaction, PlayerWalletTransaction } from '../models';
 
 export const createAdminWalletTransaction = async (data: IAdminWalletTransaction, session: ClientSession) => {
@@ -12,12 +12,11 @@ export const createAdminWalletTransaction = async (data: IAdminWalletTransaction
 };
 
 export const getAdminPendingTransactions = async (transactionType: string) => {
-  return await AdminWalletTransaction.find({status: WalletTransactionStatus.PENDING, transactionType});
-  
+  return await AdminWalletTransaction.find({ status: TransactionStatus.PENDING, transactionType });
 };
 export const getEachAdminPendingTransactions = async (userId: Types.ObjectId, transactionType: string) => {
-  return await AdminWalletTransaction.findOne({senderId: userId, transactionType, status: WalletTransactionStatus.PENDING})
-}
+  return await AdminWalletTransaction.findOne({ senderId: userId, transactionType, status: TransactionStatus.PENDING });
+};
 export const updateAdminTransaction = async (data: IAdminWalletTransaction) => {
   return await AdminWalletTransaction.findByIdAndUpdate(data._id, data).exec();
 };
@@ -29,8 +28,8 @@ export const getAdminPlayerWalletTransaction = async (adminId: Types.ObjectId) =
   return await PlayerWalletTransaction.aggregate([
     {
       $match: {
-        adminId: adminId
-      }
+        adminId: adminId,
+      },
     },
     {
       $lookup: {
@@ -41,31 +40,31 @@ export const getAdminPlayerWalletTransaction = async (adminId: Types.ObjectId) =
       },
     },
     {
-      $unwind: '$players'
+      $unwind: '$players',
     },
     {
       $addFields: {
-        playerName: '$players.username'
-      }
+        playerName: '$players.username',
+      },
     },
     {
       $sort: {
-        createdAt: -1
-      }
-    }
-  ])
-}
+        createdAt: -1,
+      },
+    },
+  ]);
+};
 export const getAdminWalletTransaction = async (adminId: Types.ObjectId) => {
   return await AdminWalletTransaction.aggregate([
     {
       $match: {
-        senderId: adminId
-      }
+        senderId: adminId,
+      },
     },
     {
       $sort: {
-        createdAt: -1
-      }
-    }
-  ])
-}
+        createdAt: -1,
+      },
+    },
+  ]);
+};
