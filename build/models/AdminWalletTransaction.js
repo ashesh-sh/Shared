@@ -37,8 +37,8 @@ var WalletTransactionSchema = new mongoose_1.Schema({
     status: {
         type: String,
         required: true,
-        enum: types_1.WalletTransactionStatus,
-        default: types_1.WalletTransactionStatus.PENDING,
+        enum: types_1.TransactionStatus,
+        default: types_1.TransactionStatus.PENDING,
     },
     transactionHash: {
         type: String,

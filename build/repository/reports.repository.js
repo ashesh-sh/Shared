@@ -771,6 +771,7 @@ var cryptoTransactionReport = function (filter, sort, pagination) { return __awa
                             transactionStatus: 1,
                             totalOutComeAmount: { $toDouble: '$totalOutComeAmount' },
                             payableAmount: { $toDouble: '$payableAmount' },
+                            qrUrl: 1,
                             remark: 1,
                             createdAt: 1,
                             player: {

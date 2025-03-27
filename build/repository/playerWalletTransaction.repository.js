@@ -35,10 +35,20 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
     }
 };
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.fetchPlayerTransactions = exports.updatePlayerTransaction = exports.getEachPlayerPendingCryptoTransaction = exports.getPlayerPendingTransactions = exports.createPlayerWalletTransaction = void 0;
+exports.listPlayerWalletTxn = exports.getPlayerWalletTxnById = exports.updatePlayerTransaction = exports.getEachPlayerPendingCryptoTransaction = exports.getPlayerPendingTransactions = exports.createPlayerWalletTransaction = void 0;
 var types_1 = require("../types");
 var models_1 = require("../models");
+var queryAggregator_1 = require("../utility/queryAggregator");
 var createPlayerWalletTransaction = function (data, session) { return __awaiter(void 0, void 0, void 0, function () {
     var walletTransaction, error_1;
     return __generator(this, function (_a) {
@@ -58,37 +68,104 @@ var createPlayerWalletTransaction = function (data, session) { return __awaiter(
 exports.createPlayerWalletTransaction = createPlayerWalletTransaction;
 var getPlayerPendingTransactions = function (transactionType) { return __awaiter(void 0, void 0, void 0, function () {
     return __generator(this, function (_a) {
-        switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.PlayerWalletTransaction.find({ status: types_1.WalletTransactionStatus.PENDING, transactionType: transactionType })];
-            case 1: return [2 /*return*/, _a.sent()];
-        }
+        return [2 /*return*/, models_1.PlayerWalletTransaction.find({ status: types_1.TransactionStatus.PENDING, transactionType: transactionType })];
     });
 }); };
 exports.getPlayerPendingTransactions = getPlayerPendingTransactions;
 var getEachPlayerPendingCryptoTransaction = function (userId, transactionType) { return __awaiter(void 0, void 0, void 0, function () {
     return __generator(this, function (_a) {
-        switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.PlayerWalletTransaction.findOne({ playerId: userId, transactionType: transactionType, status: types_1.WalletTransactionStatus.PENDING })];
-            case 1: return [2 /*return*/, _a.sent()];
-        }
+        return [2 /*return*/, models_1.PlayerWalletTransaction.findOne({
+                playerId: userId,
+                transactionType: transactionType,
+                status: types_1.TransactionStatus.PENDING,
+            })];
     });
 }); };
 exports.getEachPlayerPendingCryptoTransaction = getEachPlayerPendingCryptoTransaction;
-var updatePlayerTransaction = function (data) { return __awaiter(void 0, void 0, void 0, function () {
+var updatePlayerTransaction = function (id, data, session) { return __awaiter(void 0, void 0, void 0, function () {
     return __generator(this, function (_a) {
         switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.PlayerWalletTransaction.findByIdAndUpdate(data._id, data).exec()];
+            case 0: return [4 /*yield*/, models_1.PlayerWalletTransaction.findByIdAndUpdate(id, data, { new: true, session: session }).exec()];
             case 1: return [2 /*return*/, _a.sent()];
         }
     });
 }); };
 exports.updatePlayerTransaction = updatePlayerTransaction;
-var fetchPlayerTransactions = function (userAddress) { return __awaiter(void 0, void 0, void 0, function () {
+var getPlayerWalletTxnById = function (_id) { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        return [2 /*return*/, models_1.PlayerWalletTransaction.findById(_id)];
+    });
+}); };
+exports.getPlayerWalletTxnById = getPlayerWalletTxnById;
+var listPlayerWalletTxn = function (filter, pagination, sort) { return __awaiter(void 0, void 0, void 0, function () {
+    var baseQuery;
     return __generator(this, function (_a) {
         switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.PlayerWalletTransaction.find({ address: userAddress }).exec()];
+            case 0:
+                filter = filter || {};
+                sort = sort || [{ createdAt: -1 }];
+                baseQuery = models_1.PlayerWalletTransaction.aggregate([
+                    {
+                        $lookup: {
+                            from: 'players',
+                            localField: 'playerId',
+                            foreignField: '_id',
+                            as: 'player',
+                        },
+                    },
+                    {
+                        $unwind: {
+                            path: '$player',
+                            preserveNullAndEmptyArrays: true,
+                        },
+                    },
+                    {
+                        $lookup: {
+                            from: 'admins',
+                            localField: 'adminId',
+                            foreignField: '_id',
+                            as: 'admin',
+                        },
+                    },
+                    {
+                        $unwind: {
+                            path: '$admin',
+                            preserveNullAndEmptyArrays: true,
+                        },
+                    },
+                    {
+                        $match: filter,
+                    },
+                    {
+                        $project: {
+                            _id: 1,
+                            transactionType: 1,
+                            initialAmount: 1,
+                            totalOutComeAmount: 1,
+                            payableToken: 1,
+                            transactionStatus: 1,
+                            payableAmount: { $toDouble: '$payableAmount' },
+                            remark: 1,
+                            createdAt: 1,
+                            status: 1,
+                            player: {
+                                _id: '$player._id',
+                                username: '$player.username',
+                            },
+                            admin: {
+                                _id: '$admin._id',
+                                username: '$admin.username',
+                                accountType: '$admin.accountType',
+                            },
+                        },
+                    },
+                    {
+                        $sort: Object.assign.apply(Object, __spreadArray([{}], sort, false)),
+                    },
+                ]);
+                return [4 /*yield*/, (0, queryAggregator_1.queryAggregator)(models_1.PlayerWalletTransaction, baseQuery, pagination)];
             case 1: return [2 /*return*/, _a.sent()];
         }
     });
 }); };
-exports.fetchPlayerTransactions = fetchPlayerTransactions;
+exports.listPlayerWalletTxn = listPlayerWalletTxn;

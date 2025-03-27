@@ -1,11 +1,11 @@
 import { Document, Model, Types } from 'mongoose';
-import { IPlayerWalletTransaction, WalletTransactionStatus } from '../types';
+import { IPlayerWalletTransaction, TransactionStatus, TransactionType } from '../types';
 export interface PlayerWalletTransactionDoc extends Document {
     _id: Types.ObjectId;
-    transactionType: 'Deposit' | 'Withdrawal';
+    transactionType: TransactionType;
     initialAmount: number;
     totalOutComeAmount?: number;
-    status: WalletTransactionStatus;
+    status: TransactionStatus;
     from: string;
     to: string;
     createdAt: Date;

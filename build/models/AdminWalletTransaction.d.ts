@@ -1,11 +1,11 @@
 import { Document, Model, Types } from 'mongoose';
-import { IAdminWalletTransaction, WalletTransactionStatus } from '../types';
+import { IAdminWalletTransaction, TransactionStatus, TransactionType } from '../types';
 export interface AdminWalletTransactionDoc extends Document {
     _id: Types.ObjectId;
-    transactionType: 'Deposit' | 'Withdrawal';
+    transactionType: TransactionType;
     initialAmount: number;
     totalOutComeAmount?: number;
-    status: WalletTransactionStatus;
+    status: TransactionStatus;
     from: string;
     to: string;
     createdAt: Date;

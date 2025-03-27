@@ -23,7 +23,7 @@ var PlayerWalletTransactionSchema = new mongoose_1.Schema({
     transactionType: {
         type: String,
         required: true,
-        enum: ['Deposit', 'Withdrawal'],
+        enum: types_1.TransactionType,
     },
     initialAmount: {
         type: Number,
@@ -37,8 +37,8 @@ var PlayerWalletTransactionSchema = new mongoose_1.Schema({
     status: {
         type: String,
         required: true,
-        enum: types_1.WalletTransactionStatus,
-        default: types_1.WalletTransactionStatus.PENDING,
+        enum: types_1.TransactionStatus,
+        default: types_1.TransactionStatus.PENDING,
     },
     transactionHash: {
         type: String,

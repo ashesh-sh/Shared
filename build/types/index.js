@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.PlayerXpStatus = exports.PlayerXpSources = exports.TransactionStatus = exports.PlayerRegSource = exports.gameVendors = exports.DevelopmentStatus = exports.SpinType = exports.Language = exports.GamePlatform = exports.WalletUserType = exports.WalletTransactionStatus = exports.TransactionType = exports.AccountType = void 0;
+exports.CryptoTarget = exports.PlayerXpStatus = exports.PlayerXpSources = exports.TransactionStatus = exports.PlayerRegSource = exports.gameVendors = exports.DevelopmentStatus = exports.SpinType = exports.Language = exports.GamePlatform = exports.WalletUserType = exports.TransactionType = exports.AccountType = void 0;
 var admin_type_1 = require("./admin.type");
 Object.defineProperty(exports, "AccountType", { enumerable: true, get: function () { return admin_type_1.AccountType; } });
 Object.defineProperty(exports, "TransactionType", { enumerable: true, get: function () { return admin_type_1.TransactionType; } });
@@ -16,6 +16,6 @@ Object.defineProperty(exports, "PlayerRegSource", { enumerable: true, get: funct
 Object.defineProperty(exports, "TransactionStatus", { enumerable: true, get: function () { return player_type_1.TransactionStatus; } });
 Object.defineProperty(exports, "PlayerXpSources", { enumerable: true, get: function () { return player_type_1.PlayerXpSources; } });
 Object.defineProperty(exports, "PlayerXpStatus", { enumerable: true, get: function () { return player_type_1.PlayerXpStatus; } });
+Object.defineProperty(exports, "CryptoTarget", { enumerable: true, get: function () { return player_type_1.CryptoTarget; } });
 var wallet_type_1 = require("./wallet.type");
 Object.defineProperty(exports, "WalletUserType", { enumerable: true, get: function () { return wallet_type_1.WalletUserType; } });
-Object.defineProperty(exports, "WalletTransactionStatus", { enumerable: true, get: function () { return wallet_type_1.WalletTransactionStatus; } });

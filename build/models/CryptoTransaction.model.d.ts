@@ -1,5 +1,5 @@
 import { Document, Model, Types } from 'mongoose';
-import { TransactionStatus, TransactionType, ICryptoTransaction } from '../types';
+import { CryptoTarget, TransactionStatus, TransactionType, ICryptoTransaction } from '../types';
 export interface CryptoTransactionDoc extends Document {
     _id: Types.ObjectId;
     adminId?: Types.ObjectId;
@@ -12,7 +12,9 @@ export interface CryptoTransactionDoc extends Document {
     payableToken?: string;
     transactionStatus: TransactionStatus;
     token: string;
+    qrUrl: string;
     transactionType: TransactionType;
+    target: CryptoTarget;
     remark?: string;
     createdAt: Date;
     updatedAt: Date;

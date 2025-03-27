@@ -1,4 +1,15 @@
 "use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -45,7 +56,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     return to.concat(ar || Array.prototype.slice.call(from));
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getPlayerXp = exports.getPlayerXpById = exports.listPlayerXpLeader = exports.redeemPlayerXp = exports.updatePlayerXp = exports.createPlayerXp = exports.updateCryptoTransaction = exports.findCryptoTransactionById = exports.createCryptoTransaction = exports.updatePlayerCryptoBalance = exports.getPlayerLoginSince = exports.destroyPlayerLoginLog = exports.getPlayerLoginLog = exports.createPlayerLoginLog = exports.findPlayerByDeviceId = exports.togglePlayerStatus = exports.updatePlayerLastLogin = exports.listPlayers = exports.updatePlayerPassword = exports.getAveragePlayerTransaction = exports.createPlayerTransaction = exports.findPlayerByPhoneNumber = exports.findPlayerByEmail = exports.findPlayerByUsername = exports.findPlayerWithSettingsManager = exports.createPlayer = exports.updatePlayer = exports.updatePlayerBalance = exports.findPlayerById = void 0;
+exports.getPlayerXpByType = exports.getPlayerXp = exports.getPlayerXpById = exports.listPlayerXpLeader = exports.redeemPlayerXp = exports.updatePlayerXp = exports.createPlayerXp = exports.updateCryptoTransaction = exports.findCryptoTransactionById = exports.createCryptoTransaction = exports.updatePlayerCryptoBalance = exports.getPlayerLoginSince = exports.destroyPlayerLoginLog = exports.getPlayerLoginLog = exports.createPlayerLoginLog = exports.findPlayerByDeviceId = exports.togglePlayerStatus = exports.updatePlayerLastLogin = exports.listPlayers = exports.updatePlayerPassword = exports.getAveragePlayerTransaction = exports.createPlayerTransaction = exports.findPlayerByPhoneNumber = exports.findPlayerByEmail = exports.findPlayerByUsername = exports.findPlayerWithSettingsManager = exports.createPlayer = exports.updatePlayer = exports.updatePlayerBalance = exports.findPlayerById = void 0;
 var models_1 = require("../models");
 var types_1 = require("../types");
 var queryAggregator_1 = require("../utility/queryAggregator");
@@ -625,10 +636,15 @@ var listPlayerXpLeader = function (filter, sort, pagination) { return __awaiter(
                             },
                         },
                         {
+                            $match: {
+                                'player.isGuest': { $nin: [true] },
+                            },
+                        },
+                        {
                             $group: {
                                 _id: '$playerId',
-                                totalXp: { $sum: '$transactionXp' },
-                                playerName: { $first: '$player.name' },
+                                totalXp: { $sum: { $toDouble: '$transactionXp' } },
+                                playerName: { $first: '$player.username' },
                             },
                         },
                         {
@@ -657,24 +673,23 @@ var listPlayerXpLeader = function (filter, sort, pagination) { return __awaiter(
     });
 }); };
 exports.listPlayerXpLeader = listPlayerXpLeader;
-var getPlayerXpById = function (playerId) { return __awaiter(void 0, void 0, void 0, function () {
+var getPlayerXpById = function (playerId, filter, session) { return __awaiter(void 0, void 0, void 0, function () {
     var result;
     return __generator(this, function (_a) {
         switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.PlayerXp.aggregate([
-                    {
-                        $match: {
-                            playerId: playerId,
-                            status: 'active',
+            case 0:
+                filter = filter || {};
+                return [4 /*yield*/, models_1.PlayerXp.aggregate([
+                        {
+                            $match: __assign({ playerId: playerId, status: 'active' }, filter),
                         },
-                    },
-                    {
-                        $group: {
-                            _id: '$playerId',
-                            totalXp: { $sum: '$transactionXp' },
+                        {
+                            $group: {
+                                _id: '$playerId',
+                                totalXp: { $sum: '$transactionXp' },
+                            },
                         },
-                    },
-                ])];
+                    ], { session: session })];
             case 1:
                 result = _a.sent();
                 return [2 /*return*/, result.length > 0 ? result[0] : { _id: playerId, totalXp: 0 }];
@@ -696,7 +711,7 @@ var getPlayerXp = function (filter, sort, pagination) { return __awaiter(void 0,
                         _id: 1,
                         playerId: 1,
                         xpBefore: 1,
-                        transactionXp: 1,
+                        transactionXp: { $toDouble: '$transactionXp' },
                         xpAfter: 1,
                         source: 1,
                         isUsed: 1,
@@ -717,3 +732,28 @@ var getPlayerXp = function (filter, sort, pagination) { return __awaiter(void 0,
     });
 }); };
 exports.getPlayerXp = getPlayerXp;
+var getPlayerXpByType = function (filter, sort) { return __awaiter(void 0, void 0, void 0, function () {
+    return __generator(this, function (_a) {
+        filter = filter || {};
+        sort = [{ totalXp: -1 }];
+        return [2 /*return*/, models_1.PlayerXp.aggregate([
+                {
+                    $match: filter,
+                },
+                {
+                    $group: {
+                        _id: {
+                            playerId: '$playerId',
+                            source: '$source',
+                        },
+                        totalXp: { $sum: '$transactionXp' },
+                        source: { $first: '$source' },
+                    },
+                },
+                {
+                    $sort: Object.assign.apply(Object, __spreadArray([{}], sort, false)),
+                },
+            ])];
+    });
+}); };
+exports.getPlayerXpByType = getPlayerXpByType;

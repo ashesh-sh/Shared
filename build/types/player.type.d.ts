@@ -81,7 +81,8 @@ export declare enum PlayerRegSource {
 export declare enum TransactionStatus {
     PENDING = "pending",
     COMPLETED = "completed",
-    FAILED = "failed"
+    FAILED = "failed",
+    COLLECTED = "collected"
 }
 export interface ICryptoTransaction {
     adminId?: Types.ObjectId;
@@ -94,7 +95,9 @@ export interface ICryptoTransaction {
     payableToken?: string;
     transactionStatus: TransactionStatus;
     token: string;
+    qrUrl: string;
     transactionType: TransactionType;
+    target: CryptoTarget;
     remark?: string;
 }
 export interface IPlayerXp {
@@ -111,10 +114,15 @@ export declare enum PlayerXpSources {
     Hourly = "Hourly",
     Weekly = "Weekly",
     Wager = "Wager",
-    Social = "Social"
+    Social = "Social",
+    Redeemed = "Redeemed"
 }
 export declare enum PlayerXpStatus {
     active = "active",
     used = "used",
     expired = "expired"
+}
+export declare enum CryptoTarget {
+    player = "player",
+    admin = "admin"
 }

@@ -71,8 +71,9 @@ export declare const createPlayerXp: (data: IPlayerXp, session?: ClientSession) 
 export declare const updatePlayerXp: (playerId: Types.ObjectId, data: Partial<IPlayerXp>, session?: ClientSession) => Promise<import("mongoose").UpdateWriteOpResult>;
 export declare const redeemPlayerXp: (playerId: Types.ObjectId, session?: ClientSession) => Promise<import("mongoose").UpdateWriteOpResult>;
 export declare const listPlayerXpLeader: (filter?: object, sort?: Sort[], pagination?: PaginationType) => Promise<any[]>;
-export declare const getPlayerXpById: (playerId: Types.ObjectId) => Promise<{
+export declare const getPlayerXpById: (playerId: Types.ObjectId, filter?: object, session?: ClientSession) => Promise<{
     _id: Types.ObjectId;
     totalXp: Types.Decimal128;
 }>;
 export declare const getPlayerXp: (filter?: object, sort?: Sort[], pagination?: PaginationType) => Promise<any[]>;
+export declare const getPlayerXpByType: (filter?: object, sort?: Sort[]) => Promise<any[]>;

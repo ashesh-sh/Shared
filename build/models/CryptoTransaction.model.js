@@ -20,6 +20,11 @@ var cryptoTransactionSchema = new mongoose_1.Schema({
         enum: types_1.TransactionStatus,
         required: true,
     },
+    target: {
+        type: String,
+        enum: types_1.CryptoTarget,
+        required: true,
+    },
     balanceBefore: {
         type: mongoose_1.Types.Decimal128,
     },
@@ -41,6 +46,9 @@ var cryptoTransactionSchema = new mongoose_1.Schema({
     payableToken: {
         type: String,
         required: false,
+    },
+    qrUrl: {
+        type: String,
     },
     remark: {
         type: String,

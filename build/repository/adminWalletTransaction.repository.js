@@ -59,7 +59,7 @@ exports.createAdminWalletTransaction = createAdminWalletTransaction;
 var getAdminPendingTransactions = function (transactionType) { return __awaiter(void 0, void 0, void 0, function () {
     return __generator(this, function (_a) {
         switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.AdminWalletTransaction.find({ status: types_1.WalletTransactionStatus.PENDING, transactionType: transactionType })];
+            case 0: return [4 /*yield*/, models_1.AdminWalletTransaction.find({ status: types_1.TransactionStatus.PENDING, transactionType: transactionType })];
             case 1: return [2 /*return*/, _a.sent()];
         }
     });
@@ -68,7 +68,7 @@ exports.getAdminPendingTransactions = getAdminPendingTransactions;
 var getEachAdminPendingTransactions = function (userId, transactionType) { return __awaiter(void 0, void 0, void 0, function () {
     return __generator(this, function (_a) {
         switch (_a.label) {
-            case 0: return [4 /*yield*/, models_1.AdminWalletTransaction.findOne({ senderId: userId, transactionType: transactionType, status: types_1.WalletTransactionStatus.PENDING })];
+            case 0: return [4 /*yield*/, models_1.AdminWalletTransaction.findOne({ senderId: userId, transactionType: transactionType, status: types_1.TransactionStatus.PENDING })];
             case 1: return [2 /*return*/, _a.sent()];
         }
     });
@@ -98,8 +98,8 @@ var getAdminPlayerWalletTransaction = function (adminId) { return __awaiter(void
             case 0: return [4 /*yield*/, models_1.PlayerWalletTransaction.aggregate([
                     {
                         $match: {
-                            adminId: adminId
-                        }
+                            adminId: adminId,
+                        },
                     },
                     {
                         $lookup: {
@@ -110,18 +110,18 @@ var getAdminPlayerWalletTransaction = function (adminId) { return __awaiter(void
                         },
                     },
                     {
-                        $unwind: '$players'
+                        $unwind: '$players',
                     },
                     {
                         $addFields: {
-                            playerName: '$players.username'
-                        }
+                            playerName: '$players.username',
+                        },
                     },
                     {
                         $sort: {
-                            createdAt: -1
-                        }
-                    }
+                            createdAt: -1,
+                        },
+                    },
                 ])];
             case 1: return [2 /*return*/, _a.sent()];
         }
@@ -134,14 +134,14 @@ var getAdminWalletTransaction = function (adminId) { return __awaiter(void 0, vo
             case 0: return [4 /*yield*/, models_1.AdminWalletTransaction.aggregate([
                     {
                         $match: {
-                            senderId: adminId
-                        }
+                            senderId: adminId,
+                        },
                     },
                     {
                         $sort: {
-                            createdAt: -1
-                        }
-                    }
+                            createdAt: -1,
+                        },
+                    },
                 ])];
             case 1: return [2 /*return*/, _a.sent()];
         }
